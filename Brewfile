@@ -1,4 +1,3 @@
-brew "as-tree"
 brew "bash"
 brew "bat"
 brew "choose-rust"

@@ -249,7 +249,7 @@ alias today='date "+%Y%m%d"'
 alias clip='tee >(pbcopy)'
 
 fdtree () {
-    fd "$@" | as-tree
+    fd "$@" | tree -a --fromfile . --noreport
 }
 
 # Alert after long-running commands
