@@ -42,8 +42,6 @@ is_ai_agent() {
     return 1
 }
 
-# export BAT_THEME="Visual Studio Dark+"
-
 # endregion
 
 # region PROMPT
