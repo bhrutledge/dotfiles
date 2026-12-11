@@ -2,15 +2,33 @@
 
 Written with Claude Code.
 
-For a fresh install, create symbolic links in `$HOME` to all files in `src`, with backups of existing files:
+The files in `src` are linked into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/). Run it from the repo root, so it reads `.stowrc`:
 
 ```sh
-brew bundle install --no-lock --verbose
+brew bundle install --verbose
 
-./install.sh -b
+stow src
 ```
 
-To overwrite existing files, replace `-b` with `-f`.
+Stow aborts without changing anything if a file it would link already exists. Move the existing file aside, or into `src` to replace the repo's copy, and run it again.
+
+`.stowrc` sets `--no-folding`, so stow links individual files rather than whole directories like `~/.config`. Untracked files in those directories stay out of the repo.
+
+To add a file from `$HOME`, move it into `src` and restow:
+
+```sh
+mv ~/.foo src/.foo
+stow src
+```
+
+To stop managing a file, replace its link with the file:
+
+```sh
+rm ~/.foo
+mv src/.foo ~/.foo
+```
+
+After pulling changes that add or delete files in `src`, run `stow -R src`. It links new files and removes links to deleted ones.
 
 ## Machine-specific config
 
