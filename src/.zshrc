@@ -15,13 +15,34 @@ export CLICOLOR=1
 export LSCOLORS='exfxcxdxbxegedabagacad'
 export LS_COLORS='di=34:ln=35:so=32:pi=33:ex=31:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43'
 
-export EDITOR="vim"
 if [[ $TERM_PROGRAM == "vscode" ]]; then
     EDITOR="code --wait"
+elif [[ $TERM_PROGRAM == "zed" ]]; then
+    EDITOR="zed --wait"
+elif (( $+commands[nvim] )); then
+    EDITOR="nvim"
+else
+    EDITOR="vim"
 fi
 export VISUAL=$EDITOR
 
-export BAT_THEME="Visual Studio Dark+"
+# Detect AI coding agents, which run non-interactively and hang on prompts.
+# Marker variables per https://github.com/vercel/detect-agent
+is_ai_agent() {
+    local marker
+    for marker in \
+        AI_AGENT AGENT \
+        CLAUDECODE CLAUDE_CODE \
+        CODEX_SANDBOX CODEX_THREAD_ID \
+        CURSOR_AGENT CURSOR_TRACE_ID \
+        GEMINI_CLI OPENCODE AUGMENT_AGENT ANTIGRAVITY_AGENT
+    do
+        [[ -n ${(P)marker} ]] && return 0
+    done
+    return 1
+}
+
+# export BAT_THEME="Visual Studio Dark+"
 
 # endregion
 
@@ -213,9 +234,12 @@ bindkey "^W" pb-kill-region
 
 alias grep='grep --color=auto'
 
-alias rm='rm -i'
-alias mv='mv -i'
-alias cp='cp -i'
+# Confirmation prompts would just stall an agent, so keep these human-only
+if ! is_ai_agent; then
+    alias rm='rm -i'
+    alias mv='mv -i'
+    alias cp='cp -i'
+fi
 
 # Insert time/date stamps
 #     ls -l > files-$(now).txt
@@ -225,9 +249,6 @@ alias today='date "+%Y%m%d"'
 # Copy input to clipboard
 #     ls -l | clip
 alias clip='tee >(pbcopy)'
-
-# TODO: Remove .treeignore
-# alias tree='tree -I "$(paste -d\| -s $HOME/.treeignore)"'
 
 fdtree () {
     fd "$@" | as-tree
@@ -285,7 +306,9 @@ if [[ ! -v PATH_SET ]]; then
         }
     fi
 
-    if (( $+commands[nodenv] )); then
+    if (( $+commands[fnm] )); then
+        eval "$(fnm env --use-on-cd --shell zsh)"
+    elif (( $+commands[nodenv] )); then
         # https://github.com/kadaan/zsh-nodenv-lazy/blob/master/nodenv-lazy.plugin.zsh
         local NODENV_SHIMS="${NODENV_ROOT:-${HOME}/.nodenv}/shims"
         export PATH="${NODENV_SHIMS}:${PATH}"
@@ -313,6 +336,11 @@ fi
 (( $+commands[direnv] )) && eval "$(direnv hook zsh)"
 
 (( $+commands[fzf] )) && [[ -e "$HOME/.fzf.zsh" ]] && source "$HOME/.fzf.zsh"
+
+(( $+commands[wt] )) && eval "$(command wt config shell init zsh)"
+
+# Machine-specific config, not tracked
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 
 # Needs to be last
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

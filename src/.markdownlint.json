@@ -11,6 +11,7 @@
         "style": "ordered"
     },
     "single-trailing-newline": false,
+    "table-column-style": false,
     "ul-indent": {
         "indent": 4
     }

@@ -1,9 +1,13 @@
 .DS_Store
 .envrc
 .vscode/settings.json
+.zed/settings.json
 .ignore
 .ipynb_checkpoints/
 LFTM
 .gist
 CLAUDE.local.md
-.claude/settings.local.json
+**/.claude/settings.local.json
+**/.claude/tmp
+**/.claude/reports
+**/.claude/plans
