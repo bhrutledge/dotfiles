@@ -1,0 +1,40 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "base_keymap": "Zed",
+  "markdown_preview": {
+    "font_size": 18.0,
+    "limit_content_width": true,
+    "max_width": 800
+  },
+  "cli_default_open_behavior": "existing_window",
+  "scroll_beyond_last_line": "off",
+  "allow_rewrap": "anywhere",
+  "preferred_line_length": 88,
+  "sticky_scroll": {
+    "enabled": true
+  },
+  "use_system_path_prompts": false,
+  "show_completions_on_input": false,
+  "git_panel": {
+    "tree_view": true
+  },
+  "diff_view_style": "unified",
+  "buffer_font_family": "Menlo",
+  "theme": "Catppuccin Mocha",
+  "agent": {
+    "single_file_review": true,
+    "dock": "left",
+    "play_sound_when_agent_done": "when_hidden",
+    "favorite_models": [],
+    "model_parameters": [],
+    "terminal_init_command": "claude"
+  },
+  "disable_ai": true,
+}

@@ -306,26 +306,6 @@ if [[ ! -v PATH_SET ]]; then
 
     if (( $+commands[fnm] )); then
         eval "$(fnm env --use-on-cd --shell zsh)"
-    elif (( $+commands[nodenv] )); then
-        # https://github.com/kadaan/zsh-nodenv-lazy/blob/master/nodenv-lazy.plugin.zsh
-        local NODENV_SHIMS="${NODENV_ROOT:-${HOME}/.nodenv}/shims"
-        export PATH="${NODENV_SHIMS}:${PATH}"
-        nodenv() {
-            unfunction "$0"
-            eval "$(nodenv init -)"
-            $0 "$@"
-        }
-    fi
-
-    if (( $+commands[rbenv] )); then
-        # https://github.com/kadaan/zsh-rbenv-lazy/blob/master/rbenv-lazy.plugin.zsh
-        local RBENV_SHIMS="${RBENV_ROOT:-${HOME}/.rbenv}/shims"
-        export PATH="${RBENV_SHIMS}:${PATH}"
-        rbenv() {
-            unfunction "$0"
-            eval "$(rbenv init -)"
-            $0 "$@"
-        }
     fi
 
     export PATH_SET=1
